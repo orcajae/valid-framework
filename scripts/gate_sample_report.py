@@ -52,6 +52,8 @@ INDEX = os.path.join(ROOT, "docs", "index.html")
 CSS = [os.path.join(ROOT, "docs", n) for n in ("style.css", "sample-report.css")]
 SAMPLE = os.path.join(ROOT, "examples", "t2_sample")
 RESULTS = os.path.join(SAMPLE, "results")
+RESULTS_A1 = os.path.join(SAMPLE, "results_a1")       # amendment A1 (AMENDMENT_A1.md)
+A1_CHECKS = ("G1L", "G1C")
 
 SAMPLE_LINE = gl.SAMPLE_LINE
 ARMS = ("N0", "N1", "P1", "P2")
@@ -109,6 +111,12 @@ ALLOWED_PHRASES = [
     "about 20 seconds", "Python 3.13, numpy 2.5.3, pandas 3.0.5 and scipy 1.18.1",
     "--workers 2", "jwim1101", "t2_sample", "sha256", "shasum -a 256", "python3", "L2",
     "G1 to G4", "G1, G2, G3 and G4", "G1", "G2", "G3", "G4", "T1 review", "T1", "T2", "Tier 2",
+    # amendment A1 (AMENDMENT_A1.md): names, threshold, date, files, versions; the A1 commit and
+    # run start are bound from results_a1/lock_a1.json
+    "17 December 2026", "loss &lt; 0.05", "loss < 0.05", "loss below 0.05",
+    "Python 3.11.4, numpy 2.4.4 and pandas 3.0.2",
+    "AMENDMENT_A1.md", "run_a1.py", "results_a1/rows_a1.csv", "rows_a1.csv", "decision_a1.json",
+    "t2_sample_a1", "G1L", "G1C", "(A1)", "A1",
 ]
 NUMBER_WORD_PHRASES = [
     "four pass-or-fail", "four checks", "all four", "four groups", "two feature sets",
@@ -125,7 +133,10 @@ ARM_HEADERS = {"No edge": "N1", "No edge, drift kept": "N0",
 VERDICT_ARM = {"size_N1": "N1", "size_N0_drift_kept": "N0", "power_P2": "P2"}
 ROW_GATE = {"All four": "Gall", "Rotated labels": "G2c"}
 HASH_ROWS = {"PREREGISTRATION.md": "sha:prereg", "run.py": "sha:runpy",
-             "results/rows.csv": "sha:rows"}
+             "results/rows.csv": "sha:rows", "AMENDMENT_A1.md": "sha:a1amend",
+             "run_a1.py": "sha:a1run", "results_a1/rows_a1.csv": "sha:a1rows"}
+A1_ROWS = {"Probability of loss (A1)": "a1:pol",
+           "Out-of-sample Sharpe ratio of the in-sample best, annualised (A1)": "a1:oos"}
 
 GOOD_TAG = "rsec"
 
@@ -307,6 +318,25 @@ def load_expected():
     for a, cs in d["selected_config_counts"].items():
         for c, v in cs.items():
             out["sel.%s.%s" % (a, c)] = str(v)
+    a1 = json.load(open(os.path.join(RESULTS_A1, "decision_a1.json")))
+    lk = json.load(open(os.path.join(RESULTS_A1, "lock_a1.json")))
+    s1 = datetime.fromisoformat(lk["start"]).astimezone(timezone(timedelta(hours=9)))
+    out.update({"a1.commit": lk["amendment_commit"], "a1.run_start": s1.strftime("%H:%M:%S KST"),
+                "sha:a1amend": a1["amendment_sha256"], "sha:a1run": a1["run_a1_py_sha256"],
+                "sha:a1rows": a1["rows_a1_sha256"]})
+    for g, arms in a1["gates"].items():
+        for a, v in arms.items():
+            out["a1.gates.%s.%s.k" % (g, a)] = str(v["k"])
+            out["a1.gates.%s.%s.pct" % (g, a)] = "%.1f%%" % (100 * v["rate"])
+            lo, hi = v["wilson95"]
+            out["a1.gates.%s.%s.ci" % (g, a)] = "%.1f–%.1f%%" % (100 * lo, 100 * hi)
+    for g, vs in a1["verdicts"].items():
+        for k, v in vs.items():
+            out["a1.verdicts.%s.%s" % (g, k)] = v
+    for a, v in a1["descriptive"]["mean_PoL"].items():
+        out["a1.pol.%s" % a] = "%.3f" % v
+    for a, v in a1["descriptive"]["mean_oos_sharpe_best"].items():
+        out["a1.oos.%s" % a] = "%.2f" % v
     return out
 
 
@@ -317,6 +347,14 @@ def required_paths(exp):
 def path_place(path):
     """(row key, arm) a bound table cell must sit at."""
     f = path.split(".")
+    if f[0] == "a1":
+        if f[1] == "gates":
+            return "a1:" + f[2], f[3]
+        if f[1] == "verdicts":
+            return "a1:" + f[2], VERDICT_ARM[f[3]]
+        if f[1] in ("pol", "oos"):
+            return "a1:" + f[1], f[2]
+        return None
     if f[0] == "gates":
         return f[1], f[2]
     if f[0] == "verdicts":
@@ -333,6 +371,11 @@ def path_place(path):
 
 
 def row_key(th):
+    m = re.match(r"(G1[LC]) ·", th)
+    if m:
+        return "a1:" + m.group(1)
+    if th in A1_ROWS:
+        return A1_ROWS[th]
     m = re.match(r"(G[1-4]) ·", th)
     if m:
         return m.group(1)
@@ -367,7 +410,7 @@ def g_words(p):
              if gl.strip_sample_line(t["text"])]
     free = [("sample-report.html", gl.norm(t["text"])) for t in p.texts
             if gl.norm(t["text"]) and not t["rules"]
-            and not (t["path"] or "").startswith("verdicts.")]
+            and not (t["path"] or "").startswith(("verdicts.", "a1.verdicts."))]
     return all([
         gl.scan(items, gl.SERVICE_BANNED, "s1a banned in sample copy"),
         gl.scan(items, gl.BANNED, "s1b banned marketing terms"),
@@ -445,7 +488,7 @@ def g_bound(p, exp):
             ok = False
         if not b["hidden"]:
             shown.add(b["path"])
-        if b["path"].startswith("verdicts."):
+        if b["path"].startswith(("verdicts.", "a1.verdicts.")):
             cls = "v-bad" if ("exceeds" in got or "weak" in got) else "v-ok"
             if cls not in b["cls"] or ({"v-bad", "v-ok"} - {cls}) & b["cls"]:
                 print("  FAIL %-34s class %s (want %s)" % (b["path"], sorted(b["cls"]), cls))
@@ -537,7 +580,55 @@ def g_files():
             cnt[r["sel_config"]] = cnt.get(r["sel_config"], 0) + 1
         good = good and d["selected_config_counts"][a] == cnt
     check("descriptive outputs recomputed from rows.csv", good)
+    ok = g_files_a1(rows, check) and ok
     return ok
+
+
+def g_files_a1(rows, check):
+    """Amendment A1: hashes, identity with the October rows, counts, verdicts and means recomputed."""
+    a1 = json.load(open(os.path.join(RESULTS_A1, "decision_a1.json")))
+    lk = json.load(open(os.path.join(RESULTS_A1, "lock_a1.json")))
+    log = json.load(open(os.path.join(RESULTS_A1, "run_log_a1.json")))
+    oks = []
+
+    def c(label, good):
+        oks.append(good)
+        check(label, good)
+
+    c("A1 AMENDMENT_A1.md sha256", sha256(os.path.join(SAMPLE, "AMENDMENT_A1.md")) == a1["amendment_sha256"])
+    c("A1 run_a1.py sha256", sha256(os.path.join(SAMPLE, "run_a1.py")) == a1["run_a1_py_sha256"])
+    c("A1 rows_a1.csv sha256", sha256(os.path.join(RESULTS_A1, "rows_a1.csv")) == a1["rows_a1_sha256"])
+    c("A1 lock and log hashes, identity PASS, %d rows" % (4 * REPS),
+      all(j["amendment_sha256"] == a1["amendment_sha256"] and j["run_a1_py_sha256"] == a1["run_a1_py_sha256"]
+          for j in (lk, log)) and log["identity"] == "PASS" and log["rows"] == 4 * REPS
+      and log["rows_a1_sha256"] == a1["rows_a1_sha256"] and log["amendment_commit"] == lk["amendment_commit"])
+    r1 = list(csv.DictReader(open(os.path.join(RESULTS_A1, "rows_a1.csv"), newline="")))
+    key = ("arm", "rep", "n_oos", "sel_config", "pbo_K", "pbo_k", "G1")
+    c("A1 rows match the October rows (series, reported configuration, PBO count, G1)",
+      len(r1) == len(rows) and all(all(x[f] == y[f] for f in key) for x, y in zip(r1, rows)))
+    c("A1 checks recomputed per row (G1L: 20 x loss < K; G1C: G1 and G1L)",
+      all(int(r["G1L"]) == int(20 * int(r["loss"]) < int(r["pbo_K"]))
+          and int(r["G1C"]) == int(int(r["G1"]) and int(r["G1L"])) for r in r1))
+    good = True
+    for g in A1_CHECKS:
+        for a in ARMS:
+            k = sum(int(r[g]) for r in r1 if r["arm"] == a)
+            v = a1["gates"][g][a]
+            lo, hi = wilson(k, REPS)
+            good = good and v["k"] == k and v["n"] == REPS and abs(v["rate"] - k / REPS) < 1e-12 \
+                and abs(v["wilson95"][0] - lo) < 1e-12 and abs(v["wilson95"][1] - hi) < 1e-12
+        n1, n0, p2 = (a1["gates"][g][a]["k"] for a in ("N1", "N0", "P2"))
+        sv = lambda k: "size within bound" if k <= SIZE_MAX else "size exceeds bound"
+        good = good and a1["verdicts"][g] == {"size_N1": sv(n1), "size_N0_drift_kept": sv(n0),
+                                              "power_P2": "adequate power" if p2 >= POWER_MIN else "weak power"}
+    for a in ARMS:
+        sub = [r for r in r1 if r["arm"] == a]
+        pol = sum(int(r["loss"]) / int(r["pbo_K"]) for r in sub) / len(sub)
+        mo = sum(float(r["mean_oos_sharpe_best"]) for r in sub) / len(sub)
+        good = good and abs(a1["descriptive"]["mean_PoL"][a] - pol) < 1e-9 \
+            and abs(a1["descriptive"]["mean_oos_sharpe_best"][a] - mo) < 1e-9
+    c("A1 counts, Wilson intervals, verdicts and means recomputed from rows_a1.csv", good)
+    return all(oks)
 
 
 def g_required(p):

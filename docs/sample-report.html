@@ -51,10 +51,11 @@
     <dl class="facts">
       <div><dt>Client</dt><dd>Sample Fund A, a fictional fund. Its pipeline, its
         checks and its data are invented for this sample.</dd></div>
-      <div><dt>Date of the run</dt><dd>24 October 2026.</dd></div>
+      <div><dt>Date of the run</dt><dd>24 October 2026; amendment A1 on 17 December 2026.</dd></div>
       <div><dt>In scope</dt><dd>The false-pass rate (size) and the power of the
         fund's four pass-or-fail checks, G1 to G4, and of all four together,
-        on synthetic series where the answer is known.</dd></div>
+        on synthetic series where the answer is known. Amendment A1 adds the
+        probability of loss beside PBO on the same series (checks G1L and G1C).</dd></div>
       <div><dt>Not in scope</dt><dd>Whether the strategy has an edge in
         practice, its performance, real data, and the twelve VALID checklist
         items (those belong to a T1 review).</dd></div>
@@ -66,12 +67,21 @@
         both files before the run. Here the commit cannot be checked from
         outside the private repository, so the published files are matched to
         the hashes below instead.</dd></div>
+      <div><dt>Amendment A1</dt><dd>Written after the October results were public, to add
+        the probability of loss beside PBO. Its rules and code were committed to the
+        public repository in commit <code class="hash"><span data-v="a1.commit">64787c2146cc23accbd6f655f512deca653c78e0</span></code>
+        before its run, which started at <span data-v="a1.run_start">00:34:56 KST</span> on 17 December 2026.
+        Before the run it checks that every series, its reported configuration and its
+        PBO count match the October run.</dd></div>
     </dl>
     <table class="hashes">
       <caption>File fingerprints (sha256)</caption>
       <tbody>
         <tr><th scope="row">PREREGISTRATION.md</th><td><code class="hash"><span data-v="sha:prereg">780eb2cd41e16da2145a771930efda32e849610692ed076aa95fa3b014c42d0c</span></code></td></tr>
         <tr><th scope="row">run.py</th><td><code class="hash"><span data-v="sha:runpy">d833e3b95613bbbe34e3e2787b2b3ade8be3696c889f12ee07d28a147422486c</span></code></td></tr>
+        <tr><th scope="row">AMENDMENT_A1.md</th><td><code class="hash"><span data-v="sha:a1amend">2d51c52add94953606f993576cebfc1db87673fa1815cac385e6619ed8e5dc25</span></code></td></tr>
+        <tr><th scope="row">run_a1.py</th><td><code class="hash"><span data-v="sha:a1run">41b94cc93e321d5bafe40e33fcc2a2510dcc2818bd5b73decdb07f9cde882441</span></code></td></tr>
+        <tr><th scope="row">results_a1/rows_a1.csv</th><td><code class="hash"><span data-v="sha:a1rows">388edf802710a11cd2b626811cb09a7e8bfe55f6a1244772b158c4bdc4fd86dc</span></code></td></tr>
         <tr><th scope="row">results/rows.csv</th><td><code class="hash"><span data-v="sha:rows">34d4073c35c9ed31440d1aac97c8a7e033fd959f5c73627bfe33b3144f035568</span></code></td></tr>
       </tbody>
     </table>
@@ -106,12 +116,14 @@
         <tr><th scope="row">G3 · AUC &gt; 0.55</th><td><span data-v="gates.G3.N1.k">33</span></td><td><span data-v="verdicts.G3.size_N1" class="v-bad">size exceeds bound</span></td><td><span data-v="gates.G3.N0.k">28</span></td><td><span data-v="verdicts.G3.size_N0_drift_kept" class="v-bad">size exceeds bound</span></td><td><span data-v="gates.G3.P2.k">74</span></td><td><span data-v="verdicts.G3.power_P2" class="v-bad">weak power</span></td></tr>
         <tr><th scope="row">G4 · Net Sharpe ratio &gt; 0</th><td><span data-v="gates.G4.N1.k">118</span></td><td><span data-v="verdicts.G4.size_N1" class="v-bad">size exceeds bound</span></td><td><span data-v="gates.G4.N0.k">141</span></td><td><span data-v="verdicts.G4.size_N0_drift_kept" class="v-bad">size exceeds bound</span></td><td><span data-v="gates.G4.P2.k">168</span></td><td><span data-v="verdicts.G4.power_P2" class="v-ok">adequate power</span></td></tr>
         <tr><th scope="row">All four</th><td><span data-v="gates.Gall.N1.k">6</span></td><td><span data-v="verdicts.Gall.size_N1" class="v-ok">size within bound</span></td><td><span data-v="gates.Gall.N0.k">8</span></td><td><span data-v="verdicts.Gall.size_N0_drift_kept" class="v-ok">size within bound</span></td><td><span data-v="gates.Gall.P2.k">13</span></td><td><span data-v="verdicts.Gall.power_P2" class="v-bad">weak power</span></td></tr>
+        <tr><th scope="row">G1L · Probability of loss &lt; 0.05</th><td><span data-v="a1.gates.G1L.N1.k">7</span></td><td><span data-v="a1.verdicts.G1L.size_N1" class="v-ok">size within bound</span></td><td><span data-v="a1.gates.G1L.N0.k">9</span></td><td><span data-v="a1.verdicts.G1L.size_N0_drift_kept" class="v-ok">size within bound</span></td><td><span data-v="a1.gates.G1L.P2.k">27</span></td><td><span data-v="a1.verdicts.G1L.power_P2" class="v-bad">weak power</span></td></tr>
+        <tr><th scope="row">G1C · PBO &lt; 0.20 and probability of loss &lt; 0.05</th><td><span data-v="a1.gates.G1C.N1.k">3</span></td><td><span data-v="a1.verdicts.G1C.size_N1" class="v-ok">size within bound</span></td><td><span data-v="a1.gates.G1C.N0.k">4</span></td><td><span data-v="a1.verdicts.G1C.size_N0_drift_kept" class="v-ok">size within bound</span></td><td><span data-v="a1.gates.G1C.P2.k">9</span></td><td><span data-v="a1.verdicts.G1C.power_P2" class="v-bad">weak power</span></td></tr>
       </tbody>
     </table>
     </div>
     <h3>What the sample shows</h3>
     <ul class="findings">
-      <li>Each check on its own passed series with no edge more often than the
+      <li>Each of the fund's four checks on its own passed series with no edge more often than the
         bound set for the sample. The largest excess was for a net Sharpe ratio
         above zero after choosing the best of the eight configurations:
         <span data-v="gates.G4.N1.k">118</span> of 200 series with no edge passed it. With no edge in
@@ -128,6 +140,10 @@
       <li>Requiring all four checks together passed <span data-v="gates.Gall.N1.k">6</span> of
         200 series with no edge, but caught the stronger planted edge in
         <span data-v="gates.Gall.P2.k">13</span> of 200.</li>
+      <li>Amendment A1 reports PBO beside its probability of loss. A probability of
+        loss below 0.05 passed <span data-v="a1.gates.G1L.N1.k">7</span> of 200 series with no edge and <span data-v="a1.gates.G1L.P2.k">27</span> of 200 with
+        the stronger planted edge. Requiring it together with PBO below 0.20 passed
+        <span data-v="a1.gates.G1C.N1.k">3</span> and <span data-v="a1.gates.G1C.P2.k">9</span> of 200.</li>
     </ul>
     <p>Recommendations are in section 9.</p>
   </div>
@@ -168,6 +184,8 @@
         <tr><th scope="row">G3</th><td>Test-period AUC of the reported configuration &gt; 0.55</td></tr>
         <tr><th scope="row">G4</th><td>Test-period net Sharpe ratio of the reported configuration &gt; 0</td></tr>
         <tr><th scope="row">All four</th><td>G1, G2, G3 and G4 all pass</td></tr>
+        <tr><th scope="row">G1L (A1)</th><td>Probability of loss &lt; 0.05: the share of the same splits in which the configuration chosen in-sample has an out-of-sample Sharpe ratio below zero</td></tr>
+        <tr><th scope="row">G1C (A1)</th><td>G1 and G1L both pass</td></tr>
       </tbody>
     </table>
     </div>
@@ -193,6 +211,9 @@
         the same random draws, so the groups differ in drift or edge and, for
         G2 and its rotated version, in the draws used to shuffle or rotate the
         labels.</li>
+      <li><b>Amendment A1.</b> The same size and power rules apply to G1L and
+        G1C. The loss threshold was chosen as a demonstration value before the
+        A1 run, after the October results were known.</li>
     </ul>
     <p>These bounds are set for the sample. In a real review they are agreed
       with the client and written into the pre-registration before the run.</p>
@@ -252,6 +273,8 @@
         <tr><th scope="row">G3 · AUC &gt; 0.55</th><td><span data-v="gates.G3.N1.k">33</span> (<span data-v="gates.G3.N1.pct">16.5%</span>)<span class="ci"><span data-v="gates.G3.N1.ci">12.0–22.3%</span></span></td><td><span data-v="gates.G3.N0.k">28</span> (<span data-v="gates.G3.N0.pct">14.0%</span>)<span class="ci"><span data-v="gates.G3.N0.ci">9.9–19.5%</span></span></td><td><span data-v="gates.G3.P1.k">41</span> (<span data-v="gates.G3.P1.pct">20.5%</span>)<span class="ci"><span data-v="gates.G3.P1.ci">15.5–26.6%</span></span></td><td><span data-v="gates.G3.P2.k">74</span> (<span data-v="gates.G3.P2.pct">37.0%</span>)<span class="ci"><span data-v="gates.G3.P2.ci">30.6–43.9%</span></span></td></tr>
         <tr><th scope="row">G4 · Net Sharpe ratio &gt; 0</th><td><span data-v="gates.G4.N1.k">118</span> (<span data-v="gates.G4.N1.pct">59.0%</span>)<span class="ci"><span data-v="gates.G4.N1.ci">52.1–65.6%</span></span></td><td><span data-v="gates.G4.N0.k">141</span> (<span data-v="gates.G4.N0.pct">70.5%</span>)<span class="ci"><span data-v="gates.G4.N0.ci">63.8–76.4%</span></span></td><td><span data-v="gates.G4.P1.k">133</span> (<span data-v="gates.G4.P1.pct">66.5%</span>)<span class="ci"><span data-v="gates.G4.P1.ci">59.7–72.7%</span></span></td><td><span data-v="gates.G4.P2.k">168</span> (<span data-v="gates.G4.P2.pct">84.0%</span>)<span class="ci"><span data-v="gates.G4.P2.ci">78.3–88.4%</span></span></td></tr>
         <tr><th scope="row">All four</th><td><span data-v="gates.Gall.N1.k">6</span> (<span data-v="gates.Gall.N1.pct">3.0%</span>)<span class="ci"><span data-v="gates.Gall.N1.ci">1.4–6.4%</span></span></td><td><span data-v="gates.Gall.N0.k">8</span> (<span data-v="gates.Gall.N0.pct">4.0%</span>)<span class="ci"><span data-v="gates.Gall.N0.ci">2.0–7.7%</span></span></td><td><span data-v="gates.Gall.P1.k">10</span> (<span data-v="gates.Gall.P1.pct">5.0%</span>)<span class="ci"><span data-v="gates.Gall.P1.ci">2.7–9.0%</span></span></td><td><span data-v="gates.Gall.P2.k">13</span> (<span data-v="gates.Gall.P2.pct">6.5%</span>)<span class="ci"><span data-v="gates.Gall.P2.ci">3.8–10.8%</span></span></td></tr>
+        <tr><th scope="row">G1L · Probability of loss &lt; 0.05</th><td><span data-v="a1.gates.G1L.N1.k">7</span> (<span data-v="a1.gates.G1L.N1.pct">3.5%</span>)<span class="ci"><span data-v="a1.gates.G1L.N1.ci">1.7–7.0%</span></span></td><td><span data-v="a1.gates.G1L.N0.k">9</span> (<span data-v="a1.gates.G1L.N0.pct">4.5%</span>)<span class="ci"><span data-v="a1.gates.G1L.N0.ci">2.4–8.3%</span></span></td><td><span data-v="a1.gates.G1L.P1.k">9</span> (<span data-v="a1.gates.G1L.P1.pct">4.5%</span>)<span class="ci"><span data-v="a1.gates.G1L.P1.ci">2.4–8.3%</span></span></td><td><span data-v="a1.gates.G1L.P2.k">27</span> (<span data-v="a1.gates.G1L.P2.pct">13.5%</span>)<span class="ci"><span data-v="a1.gates.G1L.P2.ci">9.4–18.9%</span></span></td></tr>
+        <tr><th scope="row">G1C · PBO &lt; 0.20 and probability of loss &lt; 0.05</th><td><span data-v="a1.gates.G1C.N1.k">3</span> (<span data-v="a1.gates.G1C.N1.pct">1.5%</span>)<span class="ci"><span data-v="a1.gates.G1C.N1.ci">0.5–4.3%</span></span></td><td><span data-v="a1.gates.G1C.N0.k">4</span> (<span data-v="a1.gates.G1C.N0.pct">2.0%</span>)<span class="ci"><span data-v="a1.gates.G1C.N0.ci">0.8–5.0%</span></span></td><td><span data-v="a1.gates.G1C.P1.k">3</span> (<span data-v="a1.gates.G1C.P1.pct">1.5%</span>)<span class="ci"><span data-v="a1.gates.G1C.P1.ci">0.5–4.3%</span></span></td><td><span data-v="a1.gates.G1C.P2.k">9</span> (<span data-v="a1.gates.G1C.P2.pct">4.5%</span>)<span class="ci"><span data-v="a1.gates.G1C.P2.ci">2.4–8.3%</span></span></td></tr>
       </tbody>
     </table>
     </div>
@@ -328,6 +351,8 @@
       <tbody>
         <tr><th scope="row">PBO</th><td><span data-v="pbo.N1">0.490</span></td><td><span data-v="pbo.N0">0.495</span></td><td><span data-v="pbo.P1">0.518</span></td><td><span data-v="pbo.P2">0.487</span></td></tr>
         <tr><th scope="row">AUC of the reported configuration</th><td><span data-v="auc.N1">0.499</span></td><td><span data-v="auc.N0">0.495</span></td><td><span data-v="auc.P1">0.504</span></td><td><span data-v="auc.P2">0.535</span></td></tr>
+        <tr><th scope="row">Probability of loss (A1)</th><td><span data-v="a1.pol.N1">0.580</span></td><td><span data-v="a1.pol.N0">0.502</span></td><td><span data-v="a1.pol.P1">0.540</span></td><td><span data-v="a1.pol.P2">0.373</span></td></tr>
+        <tr><th scope="row">Out-of-sample Sharpe ratio of the in-sample best, annualised (A1)</th><td><span data-v="a1.oos.N1">-0.20</span></td><td><span data-v="a1.oos.N0">-0.01</span></td><td><span data-v="a1.oos.P1">-0.10</span></td><td><span data-v="a1.oos.P2">0.34</span></td></tr>
       </tbody>
     </table>
     </div>
@@ -354,8 +379,14 @@
         configuration as a pass-or-fail check.</b> With no edge it passed most
         series. Report it beside the number of configurations tried.</li>
       <li><b>Report PBO as a description of the search, not as a pass-or-fail
-        check.</b> In this sample PBO below 0.20 passed about as many series with
-        the stronger planted edge as series with no edge.</li>
+        check, and report it in full.</b> Name its construction, the number of
+        configurations and the in-sample measure, and put the probability of loss
+        and the out-of-sample Sharpe ratio of the in-sample best beside it. In this
+        sample PBO below 0.20 passed about as many series with the stronger planted
+        edge as series with no edge. Adding a probability of loss below 0.05 cut the
+        passes with no edge to <span data-v="a1.gates.G1C.N1.k">3</span> of 200 but caught the stronger planted edge in <span data-v="a1.gates.G1C.P2.k">9</span>
+        of 200 (amendment A1). If the fund keeps any threshold on these numbers,
+        measure its size and power on series built like its own, as here.</li>
       <li><b>Measure the power of a combined check before requiring it.</b>
         Requiring all four passed few series
         with no edge but rarely caught the stronger planted edge. Decide which edge size matters to the fund,
@@ -381,6 +412,9 @@
       <li>200 series per group: each rate carries the Wilson interval shown in
         section 7.</li>
       <li>The bounds are set for the sample, not agreed with a client.</li>
+      <li>Amendment A1 was written after the October results were public. Its
+        loss threshold is a demonstration value, and its statistics are computed
+        on the same series as the October run.</li>
       <li>Nothing here shows whether any strategy has an edge in practice.</li>
     </ul>
   </div>
@@ -397,13 +431,19 @@
 cd valid-framework/examples/t2_sample
 python3 -I -B run.py selftest
 python3 -I -B run.py run --out ~/t2_sample_out --workers 2
-shasum -a 256 ~/t2_sample_out/rows.csv</code></pre>
+shasum -a 256 ~/t2_sample_out/rows.csv
+python3 -I -B run_a1.py selftest
+python3 -I -B run_a1.py run --out ~/t2_sample_a1 --workers 2
+shasum -a 256 ~/t2_sample_a1/rows_a1.csv</code></pre>
     <p>The last line should print the rows.csv fingerprint in section 1, and
       the new decision.json should equal the published one. The run refuses to
       start if either file differs from its committed version. We reproduced
       it byte for byte with Python 3.13, numpy 2.5.3, pandas 3.0.5 and scipy
       1.18.1; other versions may change rows.csv and, rarely, a selection or a
       pass, so compare the counts in decision.json.</p>
+    <p>Before it writes anything, the A1 run checks that every series matches the October rows,
+      then writes rows_a1.csv and decision_a1.json; its fingerprint is in
+      section 1. Our A1 run used Python 3.11.4, numpy 2.4.4 and pandas 3.0.2.</p>
     <p>Where a data licence bars passing data to a third party, the same
       scripts run in the client's environment; the reviewer receives the
       output statistics and log hashes but none of the data, and the report

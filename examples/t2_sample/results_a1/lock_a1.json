@@ -1,0 +1,12 @@
+{
+ "amendment_commit": "64787c2146cc23accbd6f655f512deca653c78e0",
+ "amendment_sha256": "2d51c52add94953606f993576cebfc1db87673fa1815cac385e6619ed8e5dc25",
+ "run_a1_py_sha256": "41b94cc93e321d5bafe40e33fcc2a2510dcc2818bd5b73decdb07f9cde882441",
+ "start": "2026-12-16T15:34:56.585786+00:00",
+ "workers": 2,
+ "versions": {
+  "python": "3.11.4",
+  "numpy": "2.4.4",
+  "pandas": "3.0.2"
+ }
+}

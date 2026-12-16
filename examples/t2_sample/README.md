@@ -11,6 +11,8 @@ A demonstration of the deliverable of a Tier 2 review: the false-pass rate (size
 | `results/rows.csv` | One row per series (4 groups × 200) |
 | `results/decision.json` | Counts, Wilson intervals, verdicts and descriptive outputs, computed from `rows.csv` |
 | `results/lock.json`, `results/run_log.json` | Start record and run log, with the file hashes |
+| `AMENDMENT_A1.md`, `run_a1.py` | Amendment A1 (17 December 2026): the probability of loss beside PBO on the same series, checks G1L and G1C |
+| `results_a1/` | A1 outputs: `rows_a1.csv`, `decision_a1.json`, `lock_a1.json`, `run_log_a1.json` |
 
 ## How it was registered
 
@@ -24,6 +26,16 @@ A demonstration of the deliverable of a Tier 2 review: the false-pass rate (size
 
 In a real review the client receives the commit hash and both sha256 values before the run.
 
+## Amendment A1
+
+Written after the October results were public, to add the probability of loss (the companion statistic of PBO; CHANGELOG_CR.md, E17 and E18) to the sample. `AMENDMENT_A1.md` and `run_a1.py` were committed to this public repository in commit `64787c2146cc23accbd6f655f512deca653c78e0` before the A1 run started; `run_a1.py` imports `run.py` unchanged and stops unless every series, its reported configuration and its PBO count match `results/rows.csv`.
+
+| File | sha256 |
+|---|---|
+| `AMENDMENT_A1.md` | `2d51c52add94953606f993576cebfc1db87673fa1815cac385e6619ed8e5dc25` |
+| `run_a1.py` | `41b94cc93e321d5bafe40e33fcc2a2510dcc2818bd5b73decdb07f9cde882441` |
+| `results_a1/rows_a1.csv` | `388edf802710a11cd2b626811cb09a7e8bfe55f6a1244772b158c4bdc4fd86dc` |
+
 ## Reproduce
 
 ```
@@ -31,7 +43,12 @@ cd examples/t2_sample
 python3 -I -B run.py selftest
 python3 -I -B run.py run --out ~/t2_sample_out --workers 2
 shasum -a 256 ~/t2_sample_out/rows.csv
+python3 -I -B run_a1.py selftest
+python3 -I -B run_a1.py run --out ~/t2_sample_a1 --workers 2
+shasum -a 256 ~/t2_sample_a1/rows_a1.csv
 ```
+
+The A1 run used Python 3.11.4, numpy 2.4.4 and pandas 3.0.2.
 
 `run` refuses to start unless both files are committed and unchanged in the clone, and refuses an output folder that already holds a `lock.json`. The new `rows.csv` should match the sha256 above, and the new `decision.json` should equal the published one. Reproduced byte for byte in a fresh clone layout with Python 3.13, numpy 2.5.3, pandas 3.0.5 and scipy 1.18.1. The published run did not record its library versions. Other versions may change rows.csv and, rarely, a selection or a pass (numpy does not promise identical random streams across versions), so compare the counts in `decision.json` as well as the hash.
 
