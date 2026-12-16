@@ -2,7 +2,8 @@
 
 Two deliberately generic strategies on deterministic synthetic data:
 
-- MinedRSI ("the shiny one"): 180 fast RSI mean-reversion configs, the best one
+- MinedRSI ("the shiny one"): 360 fast RSI configs (mean-reversion and its
+  momentum mirror), the best one
   picked by in-sample GROSS Sharpe on the first 70% of the sample — two
   textbook mistakes at once (selecting on IS performance AND ignoring costs
   at selection time). Evaluation is always net of costs on the holdout.
