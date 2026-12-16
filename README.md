@@ -109,7 +109,7 @@ Presented orally at the 9th Workshop on Machine Learning in Finance at KDD 2026 
 - **Crypto backtesting starter kit (notebook)** — fetch public data, build an SMA strategy, run the cost-sensitivity analysis
 - **Worked example (notebook)** — watch the checklist catch a data-mined strategy
 
-VALID Audit is open for new engagements.
+VALID Audit is open for new engagements. The audit template includes the reporting standard from E17–E18.
 
 *Trading involves risk. Past performance does not guarantee future results.*
 
