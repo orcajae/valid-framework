@@ -209,7 +209,7 @@ body.jk{margin:0;background:var(--paper);color:var(--ink);font:400 16px/1.6 var(
 .jk .foot-grid{display:grid;grid-template-columns:1.3fr 1fr 1fr 1fr;gap:32px}
 .jk .sitefoot .brandline{font:400 22px var(--serif);color:#f3f6f1;margin-bottom:16px}
 .jk .sitefoot .about{color:var(--on-dark-2);font-size:15px;max-width:34ch}
-.jk .sitefoot h4{font:600 12px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--mint);margin:0 0 16px}
+.jk .sitefoot .foot-h{font:600 12px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--mint);margin:0 0 16px}
 .jk .sitefoot ul{list-style:none;margin:0;padding:0}
 .jk .sitefoot li{margin:0 0 12px}
 .jk .sitefoot a{color:var(--on-dark);text-decoration:none}
@@ -327,3 +327,9 @@ body.jk{margin:0;background:var(--paper);color:var(--ink);font:400 16px/1.6 var(
 .jk .band .btn-row .btn{width:100%}
 
 .jk .claim .form label{color:var(--ink)}.jk .claim .form .note{color:var(--muted)}.jk .claim .form a{color:var(--green)}
+
+/* audit 12-17: placeholder contrast, line length */
+.jk ::placeholder{color:#5d655f;opacity:1}
+.jk .numbered li p{max-width:40em}.jk .sitefoot .legal p{max-width:46em}
+.jk .prose p,.jk .prose li{max-width:36em}
+.jk .lead,.jk .page-hero .lead{max-width:36em}
