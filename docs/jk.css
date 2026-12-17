@@ -71,7 +71,8 @@ body.jk{margin:0;background:var(--paper);color:var(--ink);font:400 16px/1.6 var(
   .jk .sitenav a[aria-current]::after{display:none}
   .jk .sitenav a[aria-current]{color:var(--green)}
   .jk .sitetop.open .sitenav{display:flex}
-  .jk .sitecta{display:none}
+  .jk .sitecta{display:inline-flex;order:2;margin-left:auto;min-height:40px;padding:8px 12px;font-size:14px}
+  .jk .sitemenu{order:3;margin-left:8px;min-height:40px}
 }
 
 /* dark hero */
@@ -333,3 +334,5 @@ body.jk{margin:0;background:var(--paper);color:var(--ink);font:400 16px/1.6 var(
 .jk .numbered li p{max-width:40em}.jk .sitefoot .legal p{max-width:46em}
 .jk .prose p,.jk .prose li{max-width:36em}
 .jk .lead,.jk .page-hero .lead{max-width:36em}
+.jk .hero .small a{color:var(--on-dark);text-decoration:underline;text-underline-offset:3px}
+.jk .acc-end{display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap;margin-top:32px;padding:24px 28px;border:1px solid var(--line);border-radius:var(--r-lg);background:var(--card)}.jk .acc-end p{margin:0;max-width:36em;color:var(--ink-2)}
