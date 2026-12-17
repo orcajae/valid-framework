@@ -350,7 +350,7 @@ body.jk{margin:0;background:var(--paper);color:var(--ink);font:400 16px/1.6 var(
   .jk .sec-head{flex-wrap:wrap}.jk .sec-head .n{flex:none}.jk .sec-head h2{flex:1 1 0;min-width:0}
   .jk .sec-head .more{flex-basis:100%;margin-left:0}
   .jk #latest .notes .rn:nth-child(n+3){display:none}
-  .jk .sitefoot li a,.jk .link,.jk .back{display:inline-flex;align-items:center;min-height:40px}
+  .jk .sitefoot li a,.jk .link.arrow,.jk .back{display:inline-flex;align-items:center;min-height:40px}.jk .numbered>li{grid-template-columns:76px minmax(0,1fr)}
   .jk .sitemenu{min-height:40px}
 }
 @media (max-width:420px){.jk .claim-top .ct{display:none}}
