@@ -1,0 +1,15 @@
+//@version=5
+strategy("EMA trend 18", overlay=true, initial_capital=10000, default_qty_type=strategy.percent_of_equity, default_qty_value=100, commission_type=strategy.commission.percent, commission_value=0.1, slippage=3)
+fastLen = input.int(17, "Fast")
+slowLen = input.int(53, "Slow")
+htfClose = request.security(syminfo.tickerid, "W", close[1], lookahead=barmerge.lookahead_on)
+htfEma = request.security(syminfo.tickerid, "D", ta.ema(close, 50)[1], lookahead=barmerge.lookahead_on)
+trendUp = htfClose > htfEma
+fast = ta.ema(close, fastLen)
+slow = ta.ema(close, slowLen)
+longCond = ta.crossover(fast, slow) and trendUp
+exitCond = ta.crossunder(fast, slow)
+if longCond
+    strategy.entry("L", strategy.long)
+if exitCond
+    strategy.close("L")

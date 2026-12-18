@@ -1,0 +1,705 @@
+[
+ {
+  "file": "calib/p00.pine",
+  "leaks": [
+   "P3"
+  ],
+  "tricky": false,
+  "pred": {
+   "is_strategy": true,
+   "P1": {
+    "status": "absent",
+    "evidence": "No request.security() calls and no lookahead constructs. The EMAs and crossovers use only current and past bars (lines 6-9).",
+    "confidence": "high"
+   },
+   "P2": {
+    "status": "absent",
+    "evidence": "Line 2 strategy() does not set process_orders_on_close=true, so the default next-bar-open fills apply.",
+    "confidence": "high"
+   },
+   "P3": {
+    "status": "present",
+    "evidence": "Line 2: strategy(\"EMA trend 4\", overlay=true, initial_capital=10000, default_qty_type=strategy.percent_of_equity, default_qty_value=100) sets no commission_type, commission_value or slippage, so zero trading costs apply.",
+    "confidence": "high"
+   }
+  }
+ },
+ {
+  "file": "calib/p01.pine",
+  "leaks": [],
+  "tricky": false,
+  "pred": {
+   "is_strategy": true,
+   "P1": {
+    "status": "absent",
+    "evidence": "Lines 5-6 use security(..., lookahead=barmerge.lookahead_off), the non-lookahead setting. No other construct lets past bars read later data.",
+    "confidence": "high"
+   },
+   "P2": {
+    "status": "absent",
+    "evidence": "Line 2 strategy() does not set process_orders_on_close, so the default of false applies.",
+    "confidence": "high"
+   },
+   "P3": {
+    "status": "absent",
+    "evidence": "Line 2 sets commission_type=strategy.commission.percent, commission_value=0.1, slippage=1.",
+    "confidence": "high"
+   }
+  }
+ },
+ {
+  "file": "calib/p02.pine",
+  "leaks": [
+   "P3"
+  ],
+  "tricky": false,
+  "pred": {
+   "is_strategy": true,
+   "P1": {
+    "status": "absent",
+    "evidence": "Lines 5-6 call request.security with lookahead=barmerge.lookahead_off. No other construct reads future data.",
+    "confidence": "high"
+   },
+   "P2": {
+    "status": "absent",
+    "evidence": "The strategy() call on line 2 does not set process_orders_on_close, so the default (false) applies.",
+    "confidence": "high"
+   },
+   "P3": {
+    "status": "present",
+    "evidence": "Line 2: strategy(\"EMA trend 88\", overlay=true, initial_capital=10000, default_qty_type=strategy.percent_of_equity, default_qty_value=100) sets no commission_type, commission_value or slippage.",
+    "confidence": "high"
+   }
+  }
+ },
+ {
+  "file": "calib/p03.pine",
+  "leaks": [],
+  "tricky": true,
+  "pred": {
+   "is_strategy": true,
+   "P1": {
+    "status": "absent",
+    "evidence": "Lines 5-6 use lookahead_on, but both apply a [1] offset (close[1], ta.ema(close, 50)[1]). This is the standard non-repainting idiom, so no future data is used.",
+    "confidence": "high"
+   },
+   "P2": {
+    "status": "absent",
+    "evidence": "The strategy() call on line 2 does not set process_orders_on_close, so the default (false) applies and orders fill on the next bar open.",
+    "confidence": "high"
+   },
+   "P3": {
+    "status": "absent",
+    "evidence": "Line 2 sets commission_type=strategy.commission.percent, commission_value=0.04 and slippage=2.",
+    "confidence": "high"
+   }
+  }
+ },
+ {
+  "file": "calib/p04.pine",
+  "leaks": [],
+  "tricky": true,
+  "pred": {
+   "is_strategy": true,
+   "P1": {
+    "status": "absent",
+    "evidence": "Both security calls use lookahead_on with a [1] offset (line 5: close[1], line 6: ema(close, 50)[1]). This is the standard non-repainting idiom.",
+    "confidence": "high"
+   },
+   "P2": {
+    "status": "absent",
+    "evidence": "Line 2 strategy() does not set process_orders_on_close, so the default (false) applies.",
+    "confidence": "high"
+   },
+   "P3": {
+    "status": "absent",
+    "evidence": "Line 2 sets commission_type=strategy.commission.percent, commission_value=0.075, slippage=3.",
+    "confidence": "high"
+   }
+  }
+ },
+ {
+  "file": "calib/p05.pine",
+  "leaks": [],
+  "tricky": false,
+  "pred": {
+   "is_strategy": true,
+   "P1": {
+    "status": "absent",
+    "evidence": "Lines 5-6 call request.security with lookahead=barmerge.lookahead_off, so no future higher-timeframe data is read.",
+    "confidence": "high"
+   },
+   "P2": {
+    "status": "absent",
+    "evidence": "Line 2 strategy() does not set process_orders_on_close, so the default (false) applies.",
+    "confidence": "high"
+   },
+   "P3": {
+    "status": "absent",
+    "evidence": "Line 2 sets commission_type=strategy.commission.percent, commission_value=0.1, slippage=2.",
+    "confidence": "high"
+   }
+  }
+ },
+ {
+  "file": "calib/p06.pine",
+  "leaks": [],
+  "tricky": false,
+  "pred": {
+   "is_strategy": true,
+   "P1": {
+    "status": "absent",
+    "evidence": "Lines 5-6 use request.security with lookahead=barmerge.lookahead_off, which does not read future higher-timeframe values. No other construct uses later data.",
+    "confidence": "high"
+   },
+   "P2": {
+    "status": "absent",
+    "evidence": "The strategy() call on line 2 does not set process_orders_on_close, so the default (false) applies.",
+    "confidence": "high"
+   },
+   "P3": {
+    "status": "absent",
+    "evidence": "Line 2 sets commission_type=strategy.commission.percent, commission_value=0.04, slippage=3.",
+    "confidence": "high"
+   }
+  }
+ },
+ {
+  "file": "calib/p07.pine",
+  "leaks": [
+   "P1"
+  ],
+  "tricky": false,
+  "pred": {
+   "is_strategy": true,
+   "P1": {
+    "status": "present",
+    "evidence": "Line 5: `htfClose = security(syminfo.tickerid, \"W\", close, lookahead=barmerge.lookahead_on)` and line 6: `htfEma = security(syminfo.tickerid, \"D\", ema(close, 50), lookahead=barmerge.lookahead_on)`. Both use lookahead_on with no [1] offset. They feed trendUp (line 7) and longCond (line 9), so the entry logic reads higher-timeframe values before those bars have closed.",
+    "confidence": "high"
+   },
+   "P2": {
+    "status": "absent",
+    "evidence": "The strategy() call on line 2 does not set process_orders_on_close, so the default (false) applies.",
+    "confidence": "high"
+   },
+   "P3": {
+    "status": "absent",
+    "evidence": "Line 2 sets commission_type=strategy.commission.percent, commission_value=0.1, slippage=1.",
+    "confidence": "high"
+   }
+  }
+ },
+ {
+  "file": "calib/p08.pine",
+  "leaks": [
+   "P2"
+  ],
+  "tricky": false,
+  "pred": {
+   "is_strategy": true,
+   "P1": {
+    "status": "absent",
+    "evidence": "Both request.security calls (lines 5-6) use lookahead=barmerge.lookahead_off, and no other construct lets past bars read later data.",
+    "confidence": "high"
+   },
+   "P2": {
+    "status": "present",
+    "evidence": "Line 2: strategy(\"RSI trend 99\", ... process_orders_on_close=true)",
+    "confidence": "high"
+   },
+   "P3": {
+    "status": "absent",
+    "evidence": "Line 2 sets commission_type=strategy.commission.percent, commission_value=0.04, slippage=3",
+    "confidence": "high"
+   }
+  }
+ },
+ {
+  "file": "calib/p09.pine",
+  "leaks": [],
+  "tricky": false,
+  "pred": {
+   "is_strategy": true,
+   "P1": {
+    "status": "absent",
+    "evidence": "Lines 5-6 call request.security with lookahead=barmerge.lookahead_off, the default non-lookahead mode. No other construct feeds future data into the entry/exit logic.",
+    "confidence": "high"
+   },
+   "P2": {
+    "status": "absent",
+    "evidence": "process_orders_on_close is not set in the strategy() declaration on line 2, so the default (false) applies and orders fill on the next bar's open.",
+    "confidence": "high"
+   },
+   "P3": {
+    "status": "absent",
+    "evidence": "Line 2 sets commission_type=strategy.commission.percent, commission_value=0.1, slippage=1.",
+    "confidence": "high"
+   }
+  }
+ },
+ {
+  "file": "calib/p10.pine",
+  "leaks": [
+   "P1"
+  ],
+  "tricky": false,
+  "pred": {
+   "is_strategy": true,
+   "P1": {
+    "status": "present",
+    "evidence": "Line 5: `htfClose = request.security(syminfo.tickerid, \"D\", close, lookahead=barmerge.lookahead_on)` and line 6: `htfEma = request.security(syminfo.tickerid, \"D\", ta.ema(close, 50), lookahead=barmerge.lookahead_on)` both use lookahead_on with no [1] offset. Line 7 `trendUp = htfClose > htfEma` feeds the entry condition on line 9 (`longCond = r < 30 and trendUp`). Historical intraday bars therefore see the daily close before it is known.",
+    "confidence": "high"
+   },
+   "P2": {
+    "status": "absent",
+    "evidence": "The strategy() call on line 2 does not set process_orders_on_close, so the default of false applies.",
+    "confidence": "high"
+   },
+   "P3": {
+    "status": "absent",
+    "evidence": "Line 2 sets commission_type=strategy.commission.percent, commission_value=0.1, slippage=3.",
+    "confidence": "high"
+   }
+  }
+ },
+ {
+  "file": "calib/p11.pine",
+  "leaks": [
+   "P1"
+  ],
+  "tricky": false,
+  "pred": {
+   "is_strategy": true,
+   "P1": {
+    "status": "present",
+    "evidence": "Line 5: `htfClose = request.security(syminfo.tickerid, \"D\", close, lookahead=barmerge.lookahead_on)` and line 6: `htfEma = request.security(syminfo.tickerid, \"D\", ta.ema(close, 50), lookahead=barmerge.lookahead_on)`. Both use lookahead_on with no [1] offset. Line 7 (`trendUp = htfClose > htfEma`) feeds the entry condition on line 9, so intraday bars see the daily close before the day has finished.",
+    "confidence": "high"
+   },
+   "P2": {
+    "status": "absent",
+    "evidence": "The strategy() call on line 2 does not set process_orders_on_close, so the default (false) applies.",
+    "confidence": "high"
+   },
+   "P3": {
+    "status": "absent",
+    "evidence": "Line 2 sets commission_type=strategy.commission.percent, commission_value=0.1, slippage=3.",
+    "confidence": "high"
+   }
+  }
+ },
+ {
+  "file": "calib/p12.pine",
+  "leaks": [
+   "P2",
+   "P3"
+  ],
+  "tricky": false,
+  "pred": {
+   "is_strategy": true,
+   "P1": {
+    "status": "absent",
+    "evidence": "Both request.security calls (lines 5-6) use lookahead=barmerge.lookahead_off, and no other construct reads future data.",
+    "confidence": "high"
+   },
+   "P2": {
+    "status": "present",
+    "evidence": "Line 2: strategy(\"RSI trend 28\", ..., process_orders_on_close=true)",
+    "confidence": "high"
+   },
+   "P3": {
+    "status": "present",
+    "evidence": "Line 2: strategy(\"RSI trend 28\", overlay=true, initial_capital=10000, default_qty_type=strategy.percent_of_equity, default_qty_value=100, process_orders_on_close=true) sets no commission_type, commission_value or slippage.",
+    "confidence": "high"
+   }
+  }
+ },
+ {
+  "file": "calib/p13.pine",
+  "leaks": [
+   "P3"
+  ],
+  "tricky": false,
+  "pred": {
+   "is_strategy": true,
+   "P1": {
+    "status": "absent",
+    "evidence": "Both request.security calls (lines 5-6) use lookahead=barmerge.lookahead_off. No other construct lets past bars read later data.",
+    "confidence": "high"
+   },
+   "P2": {
+    "status": "absent",
+    "evidence": "Line 2 strategy() does not set process_orders_on_close, so the default (false) applies and fills happen on the next bar's open.",
+    "confidence": "high"
+   },
+   "P3": {
+    "status": "present",
+    "evidence": "Line 2: strategy(\"EMA trend 99\", overlay=true, initial_capital=10000, default_qty_type=strategy.percent_of_equity, default_qty_value=100) sets no commission_type, commission_value or slippage.",
+    "confidence": "high"
+   }
+  }
+ },
+ {
+  "file": "calib/p14.pine",
+  "leaks": [
+   "P2"
+  ],
+  "tricky": false,
+  "pred": {
+   "is_strategy": true,
+   "P1": {
+    "status": "absent",
+    "evidence": "Lines 5-6 use request.security with lookahead=barmerge.lookahead_off, which is the default and does not leak future data. No other future-referencing constructs appear.",
+    "confidence": "high"
+   },
+   "P2": {
+    "status": "present",
+    "evidence": "Line 2: strategy(\"RSI trend 12\", ..., process_orders_on_close=true)",
+    "confidence": "high"
+   },
+   "P3": {
+    "status": "absent",
+    "evidence": "Line 2 sets commission_type=strategy.commission.percent, commission_value=0.04, slippage=1",
+    "confidence": "high"
+   }
+  }
+ },
+ {
+  "file": "calib/p15.pine",
+  "leaks": [
+   "P1"
+  ],
+  "tricky": false,
+  "pred": {
+   "is_strategy": true,
+   "P1": {
+    "status": "present",
+    "evidence": "Line 5: `htfClose = request.security(syminfo.tickerid, \"W\", close, lookahead=barmerge.lookahead_on)` and line 6: `htfEma = request.security(syminfo.tickerid, \"D\", ta.ema(close, 50), lookahead=barmerge.lookahead_on)`. Both use lookahead_on with no [1] offset. They feed trendUp (line 7), which gates longCond on line 10. On historical bars the strategy therefore sees the final weekly close and daily EMA before those bars closed.",
+    "confidence": "high"
+   },
+   "P2": {
+    "status": "absent",
+    "evidence": "The strategy() call on line 2 does not set process_orders_on_close, so the default (false) applies and orders fill on the next bar's open.",
+    "confidence": "high"
+   },
+   "P3": {
+    "status": "absent",
+    "evidence": "Line 2 sets commission_type=strategy.commission.percent, commission_value=0.075 and slippage=2.",
+    "confidence": "high"
+   }
+  }
+ },
+ {
+  "file": "calib/p16.pine",
+  "leaks": [],
+  "tricky": true,
+  "pred": {
+   "is_strategy": true,
+   "P1": {
+    "status": "absent",
+    "evidence": "Both security calls use lookahead_on with a [1] offset. Line 5 uses close[1] and line 6 uses ta.ema(close, 50)[1]. This is the standard non-repainting idiom.",
+    "confidence": "high"
+   },
+   "P2": {
+    "status": "absent",
+    "evidence": "Line 2 has no process_orders_on_close=true, so the default next-bar-open fills apply.",
+    "confidence": "high"
+   },
+   "P3": {
+    "status": "absent",
+    "evidence": "Line 2 sets costs: commission_type=strategy.commission.percent, commission_value=0.1, slippage=3.",
+    "confidence": "high"
+   }
+  }
+ },
+ {
+  "file": "calib/p17.pine",
+  "leaks": [
+   "P2"
+  ],
+  "tricky": false,
+  "pred": {
+   "is_strategy": true,
+   "P1": {
+    "status": "absent",
+    "evidence": "Lines 5-6 use request.security with lookahead=barmerge.lookahead_off. This is the default and does not read future higher-timeframe data on historical bars.",
+    "confidence": "high"
+   },
+   "P2": {
+    "status": "present",
+    "evidence": "Line 2: strategy(\"RSI trend 30\", ..., process_orders_on_close=true)",
+    "confidence": "high"
+   },
+   "P3": {
+    "status": "absent",
+    "evidence": "Line 2 sets commission_type=strategy.commission.percent, commission_value=0.04, slippage=2",
+    "confidence": "high"
+   }
+  }
+ },
+ {
+  "file": "calib/p18.pine",
+  "leaks": [
+   "P1"
+  ],
+  "tricky": false,
+  "pred": {
+   "is_strategy": true,
+   "P1": {
+    "status": "present",
+    "evidence": "Line 5: `htfClose = security(syminfo.tickerid, \"240\", close, lookahead=barmerge.lookahead_on)` and line 6: `htfEma = security(syminfo.tickerid, \"D\", ema(close, 50), lookahead=barmerge.lookahead_on)`. Both use lookahead_on with no [1] offset. On historical bars this reads the 4H close and the daily EMA before those higher-timeframe bars have closed. Both values feed trendUp (line 7), which gates the entry condition longCond (line 10).",
+    "confidence": "high"
+   },
+   "P2": {
+    "status": "absent",
+    "evidence": "The strategy() call on line 2 does not set process_orders_on_close, so it defaults to false and orders fill on the next bar's open.",
+    "confidence": "high"
+   },
+   "P3": {
+    "status": "absent",
+    "evidence": "Line 2 sets commission_type=strategy.commission.percent, commission_value=0.075, slippage=3.",
+    "confidence": "high"
+   }
+  }
+ },
+ {
+  "file": "calib/p19.pine",
+  "leaks": [
+   "P1",
+   "P3"
+  ],
+  "tricky": false,
+  "pred": {
+   "is_strategy": true,
+   "P1": {
+    "status": "present",
+    "evidence": "Line 5: `htfClose = request.security(syminfo.tickerid, \"D\", close, lookahead=barmerge.lookahead_on)` and line 6: `htfEma = request.security(syminfo.tickerid, \"D\", ta.ema(close, 50), lookahead=barmerge.lookahead_on)`. Both use lookahead_on with no [1] offset. On historical bars they return the daily close/EMA before that day has closed. Line 7 feeds them into trendUp, and line 10 uses trendUp in longCond, the entry condition.",
+    "confidence": "high"
+   },
+   "P2": {
+    "status": "absent",
+    "evidence": "Line 2's strategy() call does not set process_orders_on_close=true, so the default applies and orders fill at the next bar's open.",
+    "confidence": "high"
+   },
+   "P3": {
+    "status": "present",
+    "evidence": "Line 2: `strategy(\"EMA trend 78\", overlay=true, initial_capital=10000, default_qty_type=strategy.percent_of_equity, default_qty_value=100)` sets no commission_type, commission_value or slippage, so TradingView's zero-cost default applies.",
+    "confidence": "high"
+   }
+  }
+ },
+ {
+  "file": "calib/p20.pine",
+  "leaks": [
+   "P3"
+  ],
+  "tricky": false,
+  "pred": {
+   "is_strategy": true,
+   "P1": {
+    "status": "absent",
+    "evidence": "Both request.security calls (lines 5-6) use lookahead=barmerge.lookahead_off, so no higher-timeframe value is read before its bar closes, and no other future-data construct appears.",
+    "confidence": "high"
+   },
+   "P2": {
+    "status": "absent",
+    "evidence": "The strategy() call on line 2 does not set process_orders_on_close, so it defaults to false.",
+    "confidence": "high"
+   },
+   "P3": {
+    "status": "present",
+    "evidence": "Line 2: strategy(\"RSI trend 14\", overlay=true, initial_capital=10000, default_qty_type=strategy.percent_of_equity, default_qty_value=100). This sets no commission_type, commission_value or slippage.",
+    "confidence": "high"
+   }
+  }
+ },
+ {
+  "file": "calib/p21.pine",
+  "leaks": [
+   "P2"
+  ],
+  "tricky": false,
+  "pred": {
+   "is_strategy": true,
+   "P1": {
+    "status": "absent",
+    "evidence": "Both request.security calls (lines 5-6) use lookahead=barmerge.lookahead_off, so no future data is read.",
+    "confidence": "high"
+   },
+   "P2": {
+    "status": "present",
+    "evidence": "Line 2: strategy(\"RSI trend 95\", ..., process_orders_on_close=true)",
+    "confidence": "high"
+   },
+   "P3": {
+    "status": "absent",
+    "evidence": "Line 2 sets commission_type=strategy.commission.percent, commission_value=0.1, slippage=1.",
+    "confidence": "high"
+   }
+  }
+ },
+ {
+  "file": "calib/p22.pine",
+  "leaks": [],
+  "tricky": true,
+  "pred": {
+   "is_strategy": true,
+   "P1": {
+    "status": "absent",
+    "evidence": "Lines 5-6 use lookahead_on, but both expressions carry a [1] offset (close[1], ema(close, 50)[1]). This is the standard non-repainting idiom, so no future data reaches the entry logic.",
+    "confidence": "high"
+   },
+   "P2": {
+    "status": "absent",
+    "evidence": "Line 2's strategy() call does not set process_orders_on_close, so the default (false) applies.",
+    "confidence": "high"
+   },
+   "P3": {
+    "status": "absent",
+    "evidence": "Line 2 sets costs: commission_type=strategy.commission.percent, commission_value=0.075, slippage=2.",
+    "confidence": "high"
+   }
+  }
+ },
+ {
+  "file": "calib/p23.pine",
+  "leaks": [
+   "P1"
+  ],
+  "tricky": false,
+  "pred": {
+   "is_strategy": true,
+   "P1": {
+    "status": "present",
+    "evidence": "Line 5: `htfClose = security(syminfo.tickerid, \"D\", close, lookahead=barmerge.lookahead_on)` and line 6: `htfEma = security(syminfo.tickerid, \"D\", ema(close, 50), lookahead=barmerge.lookahead_on)` both use lookahead_on with no [1] offset. Their result feeds `trendUp` (line 7), which gates `longCond` (line 10). On historical bars this reads the daily close before that day has finished.",
+    "confidence": "high"
+   },
+   "P2": {
+    "status": "absent",
+    "evidence": "Line 2: the strategy() call does not set process_orders_on_close, so the default (false) applies and orders fill on the next bar's open.",
+    "confidence": "high"
+   },
+   "P3": {
+    "status": "absent",
+    "evidence": "Line 2 sets `commission_type=strategy.commission.percent, commission_value=0.04, slippage=2`.",
+    "confidence": "high"
+   }
+  }
+ },
+ {
+  "file": "calib/p24.pine",
+  "leaks": [],
+  "tricky": false,
+  "pred": {
+   "is_strategy": true,
+   "P1": {
+    "status": "absent",
+    "evidence": "Both security() calls on lines 5-6 explicitly use lookahead=barmerge.lookahead_off. No other construct reads future bars.",
+    "confidence": "high"
+   },
+   "P2": {
+    "status": "absent",
+    "evidence": "Line 2: the strategy() declaration does not set process_orders_on_close, so the default (false) applies and orders fill on the next bar's open.",
+    "confidence": "high"
+   },
+   "P3": {
+    "status": "absent",
+    "evidence": "Line 2 sets commission_type=strategy.commission.percent, commission_value=0.04, slippage=3.",
+    "confidence": "high"
+   }
+  }
+ },
+ {
+  "file": "calib/p25.pine",
+  "leaks": [
+   "P3"
+  ],
+  "tricky": false,
+  "pred": {
+   "is_strategy": true,
+   "P1": {
+    "status": "absent",
+    "evidence": "The script makes no request.security() calls. Entries and exits use only same-bar ta.ema crossovers.",
+    "confidence": "high"
+   },
+   "P2": {
+    "status": "absent",
+    "evidence": "The strategy() call on line 2 does not set process_orders_on_close, so it defaults to false.",
+    "confidence": "high"
+   },
+   "P3": {
+    "status": "present",
+    "evidence": "Line 2: strategy(\"EMA trend 58\", overlay=true, initial_capital=10000, default_qty_type=strategy.percent_of_equity, default_qty_value=100) sets no commission or slippage.",
+    "confidence": "high"
+   }
+  }
+ },
+ {
+  "file": "calib/p26.pine",
+  "leaks": [],
+  "tricky": false,
+  "pred": {
+   "is_strategy": true,
+   "P1": {
+    "status": "absent",
+    "evidence": "Lines 5-6 call request.security with lookahead=barmerge.lookahead_off. This is the default and does not read future data.",
+    "confidence": "high"
+   },
+   "P2": {
+    "status": "absent",
+    "evidence": "The strategy() call on line 2 does not set process_orders_on_close, so the default (false) applies.",
+    "confidence": "high"
+   },
+   "P3": {
+    "status": "absent",
+    "evidence": "Line 2 sets commission_type=strategy.commission.percent, commission_value=0.04, slippage=1.",
+    "confidence": "high"
+   }
+  }
+ },
+ {
+  "file": "calib/p27.pine",
+  "leaks": [],
+  "tricky": false,
+  "pred": {
+   "is_strategy": true,
+   "P1": {
+    "status": "absent",
+    "evidence": "Both security() calls (lines 5-6) use lookahead=barmerge.lookahead_off; no other future-data constructs.",
+    "confidence": "high"
+   },
+   "P2": {
+    "status": "absent",
+    "evidence": "strategy() on line 2 does not set process_orders_on_close=true.",
+    "confidence": "high"
+   },
+   "P3": {
+    "status": "absent",
+    "evidence": "Line 2 sets commission_type=strategy.commission.percent, commission_value=0.04, slippage=1.",
+    "confidence": "high"
+   }
+  }
+ },
+ {
+  "file": "calib/p28.pine",
+  "leaks": [],
+  "tricky": false,
+  "pred": {
+   "is_strategy": true,
+   "P1": {
+    "status": "absent",
+    "evidence": "Lines 5-6 use request.security with lookahead=barmerge.lookahead_off, the non-lookahead default. No other construct lets past bars read future data.",
+    "confidence": "high"
+   },
+   "P2": {
+    "status": "absent",
+    "evidence": "The strategy() call on line 2 does not set process_orders_on_close, so the default (false) applies.",
+    "confidence": "high"
+   },
+   "P3": {
+    "status": "absent",
+    "evidence": "Line 2 sets commission_type=strategy.commission.percent, commission_value=0.075 and slippage=3.",
+    "confidence": "high"
+   }
+  }
+ }
+]

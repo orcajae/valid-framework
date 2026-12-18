@@ -1,0 +1,14 @@
+//@version=5
+strategy("RSI trend 95", overlay=true, initial_capital=10000, default_qty_type=strategy.percent_of_equity, default_qty_value=100, commission_type=strategy.commission.percent, commission_value=0.1, slippage=1, process_orders_on_close=true)
+fastLen = input.int(17, "Fast")
+slowLen = input.int(62, "Slow")
+htfClose = request.security(syminfo.tickerid, "240", close, lookahead=barmerge.lookahead_off)
+htfEma = request.security(syminfo.tickerid, "D", ta.ema(close, 50), lookahead=barmerge.lookahead_off)
+trendUp = htfClose > htfEma
+r = ta.rsi(close, 14)
+longCond = r < 30 and trendUp
+exitCond = r > 70
+if longCond
+    strategy.entry("L", strategy.long)
+if exitCond
+    strategy.close("L")

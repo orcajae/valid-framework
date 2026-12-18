@@ -1,0 +1,183 @@
+[
+ {
+  "file": "calib/p00.pine",
+  "leaks": [
+   "P3"
+  ],
+  "tricky": false
+ },
+ {
+  "file": "calib/p01.pine",
+  "leaks": [],
+  "tricky": false
+ },
+ {
+  "file": "calib/p02.pine",
+  "leaks": [
+   "P3"
+  ],
+  "tricky": false
+ },
+ {
+  "file": "calib/p03.pine",
+  "leaks": [],
+  "tricky": true
+ },
+ {
+  "file": "calib/p04.pine",
+  "leaks": [],
+  "tricky": true
+ },
+ {
+  "file": "calib/p05.pine",
+  "leaks": [],
+  "tricky": false
+ },
+ {
+  "file": "calib/p06.pine",
+  "leaks": [],
+  "tricky": false
+ },
+ {
+  "file": "calib/p07.pine",
+  "leaks": [
+   "P1"
+  ],
+  "tricky": false
+ },
+ {
+  "file": "calib/p08.pine",
+  "leaks": [
+   "P2"
+  ],
+  "tricky": false
+ },
+ {
+  "file": "calib/p09.pine",
+  "leaks": [],
+  "tricky": false
+ },
+ {
+  "file": "calib/p10.pine",
+  "leaks": [
+   "P1"
+  ],
+  "tricky": false
+ },
+ {
+  "file": "calib/p11.pine",
+  "leaks": [
+   "P1"
+  ],
+  "tricky": false
+ },
+ {
+  "file": "calib/p12.pine",
+  "leaks": [
+   "P2",
+   "P3"
+  ],
+  "tricky": false
+ },
+ {
+  "file": "calib/p13.pine",
+  "leaks": [
+   "P3"
+  ],
+  "tricky": false
+ },
+ {
+  "file": "calib/p14.pine",
+  "leaks": [
+   "P2"
+  ],
+  "tricky": false
+ },
+ {
+  "file": "calib/p15.pine",
+  "leaks": [
+   "P1"
+  ],
+  "tricky": false
+ },
+ {
+  "file": "calib/p16.pine",
+  "leaks": [],
+  "tricky": true
+ },
+ {
+  "file": "calib/p17.pine",
+  "leaks": [
+   "P2"
+  ],
+  "tricky": false
+ },
+ {
+  "file": "calib/p18.pine",
+  "leaks": [
+   "P1"
+  ],
+  "tricky": false
+ },
+ {
+  "file": "calib/p19.pine",
+  "leaks": [
+   "P1",
+   "P3"
+  ],
+  "tricky": false
+ },
+ {
+  "file": "calib/p20.pine",
+  "leaks": [
+   "P3"
+  ],
+  "tricky": false
+ },
+ {
+  "file": "calib/p21.pine",
+  "leaks": [
+   "P2"
+  ],
+  "tricky": false
+ },
+ {
+  "file": "calib/p22.pine",
+  "leaks": [],
+  "tricky": true
+ },
+ {
+  "file": "calib/p23.pine",
+  "leaks": [
+   "P1"
+  ],
+  "tricky": false
+ },
+ {
+  "file": "calib/p24.pine",
+  "leaks": [],
+  "tricky": false
+ },
+ {
+  "file": "calib/p25.pine",
+  "leaks": [
+   "P3"
+  ],
+  "tricky": false
+ },
+ {
+  "file": "calib/p26.pine",
+  "leaks": [],
+  "tricky": false
+ },
+ {
+  "file": "calib/p27.pine",
+  "leaks": [],
+  "tricky": false
+ },
+ {
+  "file": "calib/p28.pine",
+  "leaks": [],
+  "tricky": false
+ }
+]

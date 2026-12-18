@@ -1,0 +1,13 @@
+//@version=5
+strategy("EMA trend 58", overlay=true, initial_capital=10000, default_qty_type=strategy.percent_of_equity, default_qty_value=100)
+fastLen = input.int(12, "Fast")
+slowLen = input.int(37, "Slow")
+trendUp = true
+fast = ta.ema(close, fastLen)
+slow = ta.ema(close, slowLen)
+longCond = ta.crossover(fast, slow) and trendUp
+exitCond = ta.crossunder(fast, slow)
+if longCond
+    strategy.entry("L", strategy.long)
+if exitCond
+    strategy.close("L")
